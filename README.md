@@ -20,8 +20,6 @@ This project implements an end-to-end cloud-native **Security Orchestration, Aut
 ##  Architecture & Pipeline Overview
 
 The end-to-end pipeline connects data ingestion, threat enrichment, communication channels, analyst governance, and remediation into a unified automated workflow.
-
-![SOAR Workflow Architecture](screenshots/01_soar_workflow_architecture.png)
 <img width="1869" height="1036" alt="01_soar_workflow_architecture png" src="https://github.com/user-attachments/assets/1e816a22-c392-4d26-88e6-55127041c205" />
 
 
@@ -44,7 +42,6 @@ The end-to-end pipeline connects data ingestion, threat enrichment, communicatio
 ### Phase 1: Ingestion & Endpoint Telemetry
 The pipeline triggers automatically upon receiving security telemetry from an internal Windows endpoint exhibiting unauthorized command-line executions to external IP addresses.
 
-![Endpoint Telemetry Ingestion](screenshots/02_webhook_telemetry_payload.png)
 <img width="517" height="627" alt="02_webhook_telemetry_payload png" src="https://github.com/user-attachments/assets/6d9b19c9-1211-4c62-8eb2-8e0f54e0b874" />
 
 
@@ -66,7 +63,6 @@ The pipeline triggers automatically upon receiving security telemetry from an in
 ### Phase 2: Automated Threat Intelligence Enrichment
 The destination IP (`118.25.6.39`) is dynamically parsed and submitted to the AbuseIPDB v2 API endpoint. The playbook evaluates the returned threat confidence score to determine if malicious thresholds are met.
 
-![Threat Intelligence Enrichment Output](screenshots/03_threat_intel_abuseipdb.png)
 <img width="488" height="894" alt="03_threat_intel_abuseipdb png" src="https://github.com/user-attachments/assets/05abb2af-e974-42bf-b677-dac886972ea2" />
 
 
@@ -81,7 +77,6 @@ The destination IP (`118.25.6.39`) is dynamically parsed and submitted to the Ab
 ### Phase 3: Real-Time SOC Alerting & ChatOps
 Rather than forcing analysts to manually check multiple portals, the workflow formats all enriched telemetry into a single actionable incident card and posts it directly to the `#soc-incident-alerts` Slack channel.
 
-![Slack SOC Alert](screenshots/04_slack_soc_incident_alert.png)
 <img width="1866" height="1021" alt="slack_soc_incident_alert png" src="https://github.com/user-attachments/assets/27a73f66-b7a5-4158-89d8-1e802b951b7a" />
 
 
@@ -90,7 +85,6 @@ Rather than forcing analysts to manually check multiple portals, the workflow fo
 ### Phase 4: Human-in-the-Loop (HITL) Authorization
 To prevent disruption of critical enterprise assets caused by automated false positives, destructive remediation is gated behind a Human-in-the-Loop (HITL) authorization step. An alert email is automatically dispatched to the SOC analyst's inbox.
 
-![Analyst Approval Email](screenshots/05_analyst_approval_email.png)
 <img width="1857" height="914" alt="analyst_approval_email png" src="https://github.com/user-attachments/assets/e734ac73-b393-496d-bf1a-b900ac83ae46" />
 
 
@@ -101,7 +95,6 @@ Following authorization, the playbook executes remediation tasks:
 1. **Host Isolation:** Disables network adapters on host `WIN-CLIENT11` to prevent lateral movement.
 2. **Perimeter Blocking:** Generates dynamic firewall rules to block inbound and outbound communication with `118.25.6.39`.
 
-![Automated Containment Execution](screenshots/06_automated_containment_action.png)
 <img width="468" height="329" alt="06_automated_containment_action png" src="https://github.com/user-attachments/assets/2f1bacdc-3408-46ef-ab16-fd188c2dc60f" />
 
 
@@ -119,7 +112,6 @@ Following authorization, the playbook executes remediation tasks:
 ### Phase 6: Workflow Execution Audit & Verification
 Every execution run is audited, timestamped, and stored in the SOAR execution history for compliance and post-incident reviews.
 
-![Workflow Execution History](screenshots/07_workflow_execution_history.png)
 <img width="489" height="907" alt="07_workflow_execution_history png" src="https://github.com/user-attachments/assets/4c1aa2cb-c5fb-4401-9346-c6e9a3dadddf" />
 
 
@@ -135,4 +127,3 @@ Every execution run is audited, timestamped, and stored in the SOAR execution hi
 
 ##
 
-* **GitHub:** [https://github.com/razzchy77](https://github.com/razzchy77)
