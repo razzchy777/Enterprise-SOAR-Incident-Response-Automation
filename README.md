@@ -1,5 +1,3 @@
-# Enterprise-SOAR-Incident-Response-Automation
-End-to-end cloud-native SOAR pipeline integrating Shuffle, AbuseIPDB Threat Intel, Slack Webhooks, and Human-in-the-Loop containment.
 # Enterprise SOAR Automation: Automated Threat Intelligence Enrichment & Incident Containment Pipeline
 
 [![Security: SOAR](https://img.shields.io/badge/Security-SOAR%20Automation-blue.svg)](#)
@@ -125,5 +123,12 @@ Every execution run is audited, timestamped, and stored in the SOAR execution hi
 
 ---
 
-##
+## MITRE ATT&CK Mapping
+
+| Tactic | Technique ID | Technique Name | Implementation in Playbook |
+| :--- | :--- | :--- | :--- |
+| **Command and Control** | `T1071.001` | Application Layer Protocol (Web/HTTPS) | Detecting suspicious outbound port `443` traffic from `cmd.exe` (`WIN-CLIENT11`) |
+| **Reconnaissance / Intel** | `T1595` | Active Scanning / Threat Attribution | Automated AbuseIPDB v2 confidence scoring (`100%` malicious C2 node) |
+| **Containment (Mitigation)** | `M1037` / `M1030` | Filter Network Traffic / Network Segmentation | HITL-approved host adapter isolation & dynamic perimeter firewall block |
+
 
