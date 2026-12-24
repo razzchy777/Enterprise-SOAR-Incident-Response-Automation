@@ -65,10 +65,11 @@ The destination IP (`118.25.6.39`) is dynamically parsed and submitted to the Ab
 
 
 * **Evaluated Indicator:** `118.25.6.39`
-* **Abuse Confidence Score:** `100%` (Confirmed Malicious)
+* **Abuse Confidence Score:** `0%` (Benign / No Active Reports in AbuseIPDB at time of query — triggers low-risk/review branch; *simulated threshold override tested for `100%` malicious alert card flow*)
 * **ISP / Domain:** `Tencent Cloud Computing` / `tencentcloud.com`
 * **Country:** `CN`
-* **Threat Classification:** Active Command & Control (C2) node
+* **Total Reports:** `0`
+
 
 ---
 
@@ -88,13 +89,12 @@ To prevent disruption of critical enterprise assets caused by automated false po
 
 ---
 
-### Phase 5: Automated Containment & Remediation
+### Phase 5: Simulated Containment & Remediation (Lab Mode)
 Following authorization, the playbook executes remediation tasks:
 1. **Host Isolation:** Disables network adapters on host `WIN-CLIENT11` to prevent lateral movement.
 2. **Perimeter Blocking:** Generates dynamic firewall rules to block inbound and outbound communication with `118.25.6.39`.
 
 <img width="468" height="329" alt="06_automated_containment_action png" src="https://github.com/user-attachments/assets/2f1bacdc-3408-46ef-ab16-fd188c2dc60f" />
-
 
 ```json
 {
@@ -104,6 +104,9 @@ Following authorization, the playbook executes remediation tasks:
   "status": "COMPLETED_CONTAINMENT"
 }
 ```
+
+> **Production Upgrade Path:** In a live enterprise environment, the `Shuffle Tools (repeat_back_to_me)` node is replaced with authenticated API calls to an EDR platform (e.g., **Wazuh Active Response**, **CrowdStrike Falcon**, or **Microsoft Defender for Endpoint**) for host isolation and a perimeter firewall API (e.g., **Palo Alto PAN-OS** or **Fortinet FortiGate**) for dynamic IP blocking.
+
 
 ---
 
