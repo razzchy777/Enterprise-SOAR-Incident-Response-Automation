@@ -1,0 +1,13 @@
+{
+  "alert_id": "ALT-2026-002",
+  "SourceIP": "185.220.101.42",
+  "DestinationIP": "10.0.20.5",
+  "user": "root",
+  "Threat": "SSH Brute Force Attempt",
+  "host": "LIN-SRV-02",
+  "DestinationPort": "22",
+  "failed_attempts": 147,
+  "severity": "HIGH",
+  "mitre_technique": "T1110.001",
+  "event_time": "2026-08-20 03:12:48"
+}
