@@ -1,0 +1,13 @@
+{
+  "alert_id": "ALT-2026-001",
+  "SourceIP": "192.168.10.15",
+  "DestinationIP": "118.25.6.39",
+  "user": "SOC-LAB\\testuser",
+  "Threat": "Suspicious Outbound C2 Traffic",
+  "host": "WIN-CLIENT11",
+  "DestinationPort": "443",
+  "Image": "C:\\Windows\\System32\\cmd.exe",
+  "severity": "HIGH",
+  "mitre_technique": "T1071.001",
+  "event_time": "2026-08-19 14:55:15"
+}
